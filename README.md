@@ -1,20 +1,22 @@
-# WeatherWise - Local Python Version
+# WeatherWise - Weather Chatbot
 
-WeatherWise is a simple command-line weather chatbot written in Python. It runs locally in a terminal and uses the free **Open-Meteo** APIs to retrieve current weather information for a city.
+WeatherWise is a simple weather chatbot developed using **Python** and **Streamlit**. It runs locally as a web application and uses the free **Open-Meteo API** to retrieve current weather information for a user-specified city.
 
 No API key is required.
 
 ## Features
 
-- Runs as normal Python code in a terminal (no Streamlit required)
-- Accepts city names and simple natural-language weather questions
-- Shows current temperature and feels-like temperature
-- Shows weather condition, wind speed, humidity, rainfall, and total precipitation
-- Handles invalid city names and connection/data errors
-- Includes greetings, help, goodbye messages, and light weather-related humour
-- Limits each session to 10 user interactions
+- Interactive Streamlit chatbot interface
+- Retrieves current weather for cities
+- Displays temperature and feels-like temperature
+- Displays weather condition
+- Displays wind speed, humidity, rainfall, and precipitation
+- Handles invalid city names and API connection errors
+- Responds to greetings, help, identity questions, and farewells
+- Includes light weather-related humour
+- Limits each conversation to 10 user interactions
 
-## Project files
+## Project Structure
 
 ```text
 weather_chatbot/
@@ -24,116 +26,99 @@ weather_chatbot/
 └── README.md
 ```
 
-- `app.py` - command-line chatbot and conversation logic
+### Files
+
+- `app.py` - Streamlit interface and chatbot conversation logic
 - `weather.py` - Open-Meteo API communication and weather-data processing
-- `requirements.txt` - required third-party Python package
-- `README.md` - setup and run instructions
+- `requirements.txt` - Python dependencies required to run the project
+- `README.md` - Project information and setup instructions
 
 ## Requirements
 
 - Python 3.10 or newer
-- Internet connection (weather data is retrieved from Open-Meteo)
+- Internet connection
 
 ## Installation
 
 ### 1. Open a terminal in the project folder
 
-Windows PowerShell example:
+Windows PowerShell:
 
 ```powershell
-cd C:\path\to\weather_chatbot
-```
-
-macOS/Linux example:
-
-```bash
-cd /path/to/weather_chatbot
-```
-
-### 2. Optional: create a virtual environment
-
-Windows:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+cd path\to\weather_chatbot
 ```
 
 macOS/Linux:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+cd /path/to/weather_chatbot
 ```
 
-### 3. Install dependencies
+### 2. Install the required packages
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-On some macOS/Linux systems, use:
+## Run WeatherWise
+
+Start the Streamlit application with:
 
 ```bash
-python3 -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-## Run the chatbot
+Streamlit should automatically open WeatherWise in your default web browser.
 
-Windows:
-
-```powershell
-python app.py
-```
-
-macOS/Linux (if `python` points to Python 2 or is unavailable):
-
-```bash
-python3 app.py
-```
-
-## Example conversation
+If the browser does not open automatically, visit:
 
 ```text
-You (10 left): hello
-WeatherWise:
-Hello! Which city's weather should I investigate?
-
-You (9 left): weather in Berlin
-WeatherWise:
-Current weather in Berlin, Germany
-Temperature: ... °C
-Feels like: ... °C
-Condition: ...
-Wind speed: ... km/h
-Humidity: ...%
-Rainfall: ... mm
-Total precipitation: ... mm
+http://localhost:8501
 ```
 
-You can also try:
+## Example Questions
+
+You can try messages such as:
 
 ```text
-Berlin
-Weather in Paris
+Hello
+Who are you?
+What can you do?
+Weather in Berlin
 Temperature in Madrid
 Is it raining in London?
 Humidity in Rome
-Wind speed in Warsaw
-Who are you?
-help
-bye
+Wind speed in Paris
+Bye
 ```
 
-## APIs used
+## APIs Used
 
-WeatherWise uses these Open-Meteo endpoints:
+WeatherWise uses the free Open-Meteo services:
 
-- Geocoding: `https://geocoding-api.open-meteo.com/v1/search`
-- Current weather/forecast: `https://api.open-meteo.com/v1/forecast`
+- Geocoding API: `https://geocoding-api.open-meteo.com/v1/search`
+- Forecast API: `https://api.open-meteo.com/v1/forecast`
+- Documentation: `https://open-meteo.com/en/docs`
 
-Official documentation: https://open-meteo.com/en/docs
+## Troubleshooting
 
-## Notes
+If Streamlit is not recognized as a command, run the application using:
 
-The program needs an active internet connection. If Open-Meteo is temporarily unavailable, WeatherWise will show a connection or weather-data error instead of crashing.
+```bash
+python -m streamlit run app.py
+```
+
+Make sure the dependencies have first been installed using:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The application requires an active internet connection to retrieve weather information from Open-Meteo.
+
+## Technology Stack
+
+- Python
+- Streamlit
+- Requests
+- Open-Meteo API
